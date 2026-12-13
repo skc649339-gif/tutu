@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>图图 · 商品图工作室</title>
+    <link rel="stylesheet" href="/tutu/v-8061b03d39292535c125e618/style.css" />
+    <meta name="theme-color" content="#154f3e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="tutu-version" content="8061b03d39292535c125e618" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="manifest" href="/tutu/v-8061b03d39292535c125e618/manifest.webmanifest" />
+    <link rel="icon" href="/tutu/v-8061b03d39292535c125e618/192.png" />
+    <link rel="apple-touch-icon" href="/tutu/v-8061b03d39292535c125e618/180.png" />
+    <script type="module" src="/tutu/v-8061b03d39292535c125e618/boot.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#173f35" />
+          <circle cx="29" cy="14" r="5" fill="#e2fa83" />
+          <path d="M6 30 Q15 9 22 23 T38 23 Q35 36 26 34 T6 30" fill="#eff8d8" /></svg
+        >图图 <small>商品图工作室</small>
+      </div>
+      <nav aria-label="制作模式">
+        <button id="main" aria-pressed="true"><i data-icon="image"></i>主图</button
+        ><button id="detail" aria-pressed="false"><i data-icon="layers"></i>详情页</button>
+      </nav>
+      <div class="menu">
+        <button id="brands"><i data-icon="box"></i>品牌资产</button
+        ><button id="history"><i data-icon="clock"></i>历史版本</button>
+      </div>
+    </header>
+    <div class="jump">
+      <a href="#drop">上传</a><a href="#board">预览</a><a href="#templates">模板</a
+      ><a href="#generate">出图</a><a href="#logs">结果</a>
+    </div>
+    <main>
+      <aside class="form panel">
+        <section>
+          <h2><b>1</b>上传商品图<button id="demo" class="link">试用示例</button></h2>
+          <label id="drop" class="drop" tabindex="0">
+            <i data-icon="upload"></i><strong>选择商品图或拖入照片</strong>
+            <small>JPG / PNG / WebP · 单张 ≤ 12 MiB</small>
+            <input type="file" id="photos" accept="image/png,image/jpeg,image/webp" multiple hidden />
+          </label>
+          <div id="strip"></div>
+          <small id="modeHint">可一次导入 100 张，每张独立出图</small>
+        </section>
+        <section>
+          <h2><b>2</b>参考爆款图 <small>可选</small></h2>
+          <div class="rail">
+            <label class="ref" tabindex="0"
+              ><i data-icon="plus"></i><span id="refText">添加参考图，提取背景配色</span
+              ><input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" hidden /></label
+            ><button id="clearRef" hidden>移除</button>
+          </div>
+        </section>
+        <section>
+          <h2><b>3</b>填写文字 <small>可选</small><button id="propose" class="link">✧ 文案方案</button></h2>
+          <div class="pair">
+            <label>品名<input id="name" maxlength="80" placeholder="如 随行保温杯" /></label
+            ><label
+              >类目<select id="category">
+                <option>通用</option>
+                <option>杯壶</option>
+                <option>餐厨</option>
+                <option>收纳</option>
+                <option>清洁</option>
+              </select></label
+            >
+          </div>
+          <div class="pair">
+            <label>颜色<input id="color" maxlength="32" placeholder="原样保留" /></label
+            ><label>价格标签<input id="price" maxlength="24" placeholder="¥ 69.00" /></label>
+          </div>
+          <label>卖点<input id="features" placeholder="用逗号分隔，最多 5 项" /></label>
+          <label>参数栏<input id="params" maxlength="160" placeholder="如 内袋数量 50张100页" /></label>
+          <details id="more">
+            <summary>主副标题与语言</summary>
+            <label
+              >文案语言<select id="language">
+                <option value="zh">中文</option>
+                <option value="en">English</option>
+              </select></label
+            >
+            <label>主标题<input id="title" maxlength="80" placeholder="留空自动生成" /></label>
+            <label>副标题<input id="subtitle" maxlength="80" placeholder="留空自动生成" /></label>
+          </details>
+        </section>
+      </aside>
+      <article>
+        <div class="stage panel">
+          <div class="toolbar">
+            <h2 id="stageTitle">样图预览</h2>
+            <select id="size" aria-label="预览尺寸"></select
+            ><button id="zoom" aria-label="放大预览"><i data-icon="expand"></i></button>
+          </div>
+          <div id="board"><img id="preview" alt="当前排版预览" /></div>
+          <div class="foot"><span id="which"></span><span id="engine">本机 Mock</span></div>
+        </div>
+        <div class="panel library">
+          <h2>
+            场景模板<small>日用百货</small
+            ><button id="only" aria-pressed="false" class="link">♡ 只看收藏</button>
+          </h2>
+          <div id="templates"></div>
+        </div>
+      </article>
+      <aside class="output">
+        <section class="panel">
+          <h2>出图设置</h2>
+          <label>套用品牌<select id="brand"></select></label>
+          <div class="sizes" id="exports"></div>
+          <button id="generate" class="primary"><i data-icon="spark"></i>生成双尺寸</button>
+          <small class="note">本机 Mock 合成 · 保留原图背景</small>
+        </section>
+        <section class="panel results">
+          <h2>出图结果<small id="count"></small><button id="pause" hidden class="link">暂停</button></h2>
+          <progress id="progress" max="100" value="0" hidden></progress>
+          <div id="logs" aria-live="polite"></div>
+          <div id="summary"></div>
+          <div id="empty">
+            <i data-icon="image"></i>
+            <p>还没有出图记录</p>
+            <small>上传商品图后，进度和成图将在这里显示</small>
+          </div>
+        </section>
+        <div class="privacy">
+          仅本机保存 · 无账号<br /><span id="offline" role="status">正在检查离线资源…</span>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="toolbar">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>
